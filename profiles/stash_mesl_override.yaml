@@ -1,0 +1,51 @@
+name: mesl-macos-ios-override
+desc: DNS and routing groups for a MESL subscription profile
+type: override
+mode: rule
+
+# DNS settings
+dns:
+  enable: true
+  listen: 127.0.0.1:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  fallback:
+    - https://dns.google/dns-query
+    - https://cloudflare-dns.com/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+
+# Policy groups; PROXY must exist in the subscription profile.
+proxy-groups:
+  - name: MESL-Remote
+    type: select
+    proxies:
+      - PROXY
+      - DIRECT
+  - name: MESL-Direct-First
+    type: select
+    proxies:
+      - DIRECT
+      - PROXY
+
+# Local, private and mainland destinations go direct; the remainder uses MESL-Remote.
+rules:
+  - DOMAIN-SUFFIX,local,MESL-Direct-First
+  - IP-CIDR,127.0.0.0/8,MESL-Direct-First,no-resolve
+  - IP-CIDR,10.0.0.0/8,MESL-Direct-First,no-resolve
+  - IP-CIDR,172.16.0.0/12,MESL-Direct-First,no-resolve
+  - IP-CIDR,192.168.0.0/16,MESL-Direct-First,no-resolve
+  - IP-CIDR,100.64.0.0/10,MESL-Direct-First,no-resolve
+  - DOMAIN-SUFFIX,cn,MESL-Direct-First
+  - GEOIP,CN,MESL-Direct-First
+  - MATCH,MESL-Remote
