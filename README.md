@@ -1,8 +1,8 @@
-# MESL Cloud 的 macOS 与 iOS 客户端配置清单
+# MESL 机场 macOS 与 iOS 客户端配置清单
 
 [MESL 官方注册入口](https://getmesl.com/#/register?code=siMRm8I5)
 
-这份清单解决 MESL 订阅在 macOS 与 iOS 上的导入、分组和排障。入口名称会随客户端版本变化；不要同时启用两个会接管系统代理的客户端。
+这份清单解决 MESL 机场订阅在 macOS 与 iOS 上的导入、分组和排障。入口名称会随客户端版本变化；不要同时启用两个会接管系统代理的客户端。
 
 ## 一、导入前先准备三样东西
 
